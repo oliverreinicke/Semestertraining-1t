@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f3eb"><title>Anatomiewerkstatt · Semestertraining 1t</title>
+<style>
+:root{color-scheme:light;--ink:#193c33;--forest:#1b4639;--paper:#f7f6ef;--muted:#52655c;--rule:#d7ddd0;--card:#fffefa;--a:#d7e8c6;--b:#f4ddb3;--c:#c9dedc;color:var(--ink);background:var(--paper);font:16px/1.5 'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{width:min(1040px,calc(100% - 40px));margin:0 auto;padding:26px 0 50px}.back,.ref,summary{color:#205946;font-weight:650}.back{font-size:14px}.hero{margin:17px 0 21px}.hero h1{font:500 clamp(34px,5vw,55px)/1.03 Georgia,serif;letter-spacing:-.048em;margin:6px 0 11px}.hero p,.caption{color:var(--muted);margin:0}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#466253}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button,.btn,.file{font:inherit;border:1px solid var(--rule);color:var(--ink);background:var(--card);border-radius:40px;padding:8px 14px;font-size:14px;font-weight:650;cursor:pointer}.tabs [aria-pressed=true],.btn.primary{background:var(--forest);border-color:var(--forest);color:white}.tabs button:hover,.btn:not(.primary):hover{background:#e5eddb}.tabs [aria-pressed=true]:hover{background:#244e40}.station{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:clamp(15px,3vw,28px)}h2{font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.035em;margin:0 0 8px}.station p{margin:4px 0 10px}.src{background:#eef2e5;border:1px solid #d9e0cf;padding:13px 16px;border-radius:11px;margin:17px 0}.src p{margin:0}.src a{overflow-wrap:anywhere}.src small{display:block;margin-top:4px}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.95fr);align-items:start;gap:22px}.layout.book{display:block}.book .prompts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.figHolder{border:1px solid var(--rule);border-radius:11px;overflow:hidden;background:white}.art{display:block;width:100%;height:auto}.caption{padding:10px 13px;font-size:13px;border-top:1px solid var(--rule);background:#fcfcf8}.prompt{border:1px solid var(--rule);border-radius:11px;padding:12px 14px;margin:0 0 10px}.prompt label{display:block;line-height:1.45}.letter{display:inline-grid;place-items:center;border-radius:50%;width:23px;height:23px;background:var(--a);font-weight:760;margin:0 6px 3px 0}.p1 .letter{background:var(--b)}.p2 .letter{background:var(--c)}select{font:inherit;width:100%;font-size:15px;border-radius:7px;padding:9px 6px;margin:9px 0 2px;color:var(--ink);background:#fff;border:1px solid #99ab9f}.prompt details{font-size:13px}.prompt details p{margin:5px 0 2px}.prompt.ok{border-color:#65926a}.prompt.miss{border-color:#bf8744}.why{font-size:14px}.prompt .why{margin:8px 0 0}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#summary{font-weight:650;margin:12px 0 0}.skeleton{margin:22px 0;padding:clamp(15px,3vw,25px);background:#f0f2e8;border:1px solid var(--rule);border-radius:13px}.skeleton h2{font-size:clamp(23px,3.3vw,29px)}.skeleton li{margin:12px 0}.skeleton summary{cursor:pointer;margin-top:3px;font-size:14px}.skeleton details p{margin:4px 0;color:var(--muted)}.total,.edition,#local{font-size:14px;color:var(--muted)}#local,.edition{margin:19px 0;padding:13px 16px;background:#eeeee4;border-radius:10px;border:1px solid var(--rule)}#local summary{font-size:15px;cursor:pointer}#local p{margin:8px 0 12px}.file{display:inline-block;position:relative;overflow:hidden}.file input{position:absolute;opacity:0;inset:0;cursor:pointer}.file:focus-within,:focus-visible{outline:3px solid #266b95;outline-offset:3px}.total{margin:13px 0 0}figure{margin:0}button:disabled{opacity:.5;cursor:default}
+@media(max-width:710px){.layout{grid-template-columns:1fr}.book .prompts{grid-template-columns:1fr;gap:0}main{width:calc(100% - 24px);padding-top:16px}.layout{gap:12px}.tabs{gap:5px}.tabs button{padding:7px 10px}.station{border-radius:13px}.hero{margin-top:12px}}
+</style></head>
+<body><main><a class="back" href="./">← Zum Semestertraining</a><header class="hero"><div class="eyebrow">FaGe · 1. Semester · B2 Mobilität</div><h1>Anatomiewerkstatt</h1><p>Beschrifte drei Strukturen pro Bild. Wähle eine Station und prüfe anschliessend, woran du die Strukturen erkennen kannst.</p></header><nav id="tabs" class="tabs" aria-label="Bildstationen"></nav>
+<section class="station" id="station" aria-label="Aktuelle Bildstation"></section>
+<div id="total" class="total"></div>
+<details id="local"><summary>Originalbilder aus meinem Arbeitsheft anzeigen</summary><p>Wähle das Word-Arbeitsheft Mobilität der Klasse 1t. Die vier passenden Abbildungen werden auf deinem Gerät geöffnet. Die Datei wird nicht übertragen.</p><label class="file">Arbeitsheft auswählen<input id="pick" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><p id="fileFeedback" role="status"></p></details>
+<section class="skeleton" aria-labelledby="overviewTitle"><div class="eyebrow">Drei Suchaufträge</div><h2 id="overviewTitle">Orientierung am gesamten Skelett</h2><p>Zeige jede gesuchte Stelle zuerst am Bild und formuliere deine Beobachtung. Öffne dann die Selbstkontrolle.</p><a class="ref" href="https://app.edubase.ch/#doc/63448/101" target="_blank" rel="noopener noreferrer">Menschliches Skelett · Careum Band 2, Seite 101, Abb. 59 ↗</a>
+<ol><li>Fahre mit dem Finger vom oberen Ende des Brustbeins seitlich zur Schulter. Welchen Knochen verfolgst du? Wo liegt das flächige Schulterblatt im Vergleich dazu?<details><summary>Selbstkontrolle</summary><p>Du verfolgst das Schlüsselbein. Es liegt vorn. Das Schulterblatt liegt hinten am Brustkorb. In der Vorderansicht ist es nur teilweise zu sehen.</p></details></li>
+<li>Suche den Daumen der abgebildeten Hand. Verfolge diese Seite vom Handgelenk zum Ellenbogen. Welcher Unterarmknochen liegt auf der Daumenseite, welcher auf der Kleinfingerseite?<details><summary>Selbstkontrolle</summary><p>In anatomischer Grundstellung liegt die Speiche (Radius) auf der Daumenseite. Die Elle (Ulna) liegt auf der Kleinfingerseite. Der Daumen ist für die Orientierung verlässlicher als «links im Bild».</p></details></li>
+<li>Folge der Wirbelsäule von oben nach unten. Welcher Abschnitt ist mit den Rippen verbunden? Welcher folgt darunter, vor dem Kreuzbein?<details><summary>Selbstkontrolle</summary><p>Im Bereich der Rippen liegt die Brustwirbelsäule. Darunter folgt die Lendenwirbelsäule und anschliessend das Kreuzbein.</p></details></li></ol></section>
+<noscript>Bitte aktiviere JavaScript, um die Zuordnungen zu üben.</noscript></main>
+<script id="material" type="application/json">[{"name":"Knochengewebe","page":95,"fig":53,"book":"Aufbau eines Röhrenknochens","image":1,"w":637,"h":414,"extra":"Knochenlamellen","intro":"Erkunde den räumlichen Ausschnitt. Dichte Aussenzone, verzweigtes Innengerüst und Gefässe liegen eng beieinander.","items":[{"label":"A","anchor":"Dichte Randzone, im Buch bei Ziffer 4.","tip":"Die Aussenzone hält mechanischen Belastungen stand.","answer":"Kompakta","feedback":"Die Kompakta bildet eine dichte Schicht aus Knochengewebe.","mark":[395,148,406,90]},{"label":"B","anchor":"Netzartige Struktur im Inneren, im Buch bei Ziffer 5.","tip":"Viele kleine Knochenbälkchen bilden dieses Gerüst.","answer":"Spongiosa","feedback":"Die Spongiosa verteilt Belastungen über ihre Knochenbälkchen. Die Zwischenräume können Knochenmark enthalten.","mark":[250,307,189,341]},{"label":"C","anchor":"Rote und blaue Leitungsbahnen, im Buch bei Ziffer 1.","tip":"Auch Knochengewebe benötigt Sauerstoff und Nährstoffe.","answer":"Blutgefässe","feedback":"Blutgefässe versorgen lebendes Knochengewebe und führen Stoffwechselprodukte ab.","mark":[504,227,566,237]}],"bytes":281850,"sha256":"e8256fcb0dc23bb6fd8c56839037741c87f6c0eaf35d4bebc013abea63af77f1"},{"name":"Röhrenknochen","page":97,"fig":55,"book":"Längsschnitt durch einen Röhrenknochen","image":3,"w":664,"h":261,"extra":"Epiphyse (Knochenende)","intro":"Vergleiche den langen Mittelteil mit den verbreiterten Enden. Achte auf den dargestellten Knochen im Wachstum.","items":[{"label":"A","anchor":"Langer mittlerer Abschnitt zwischen den beiden verbreiterten Enden.","tip":"Gesucht ist die Bezeichnung für den Schaft als ganzen Abschnitt.","answer":"Diaphyse (Knochenschaft)","feedback":"Die Diaphyse ist der Schaft. Die verdickten Enden eines Röhrenknochens heissen Epiphysen.","mark":[287,15,227,32]},{"label":"B","anchor":"Schmale quer verlaufende Zone nahe dem Knochenende, im Buch bei Ziffer 7.","tip":"Über diese Zone nimmt ein noch wachsender Knochen an Länge zu.","answer":"Epiphysenfuge (Wachstumsfuge)","feedback":"In der Wachstumsfuge entsteht während des Wachstums neues Knorpelgewebe, das auf der Schaftseite durch Knochen ersetzt wird.","mark":[503,124,591,177]},{"label":"C","anchor":"Heller Innenraum im Schaft, im Buch bei Ziffer 6.","tip":"Hier ist im Bild gelbes Knochenmark zu sehen.","answer":"Markhöhle","feedback":"Die Markhöhle liegt im Schaft. In vielen Röhrenknochen Erwachsener enthält sie vorwiegend gelbes Knochenmark.","mark":[366,117,410,91]}],"bytes":74880,"sha256":"b67e017281e277adaa0cb2a7168501881373f22c3c9db1b75649ee78107005ad"},{"name":"Echtes Gelenk","page":99,"fig":57,"book":"Längsschnitt durch ein Gelenk","image":5,"w":623,"h":368,"extra":"Knochenhaut (Periost)","intro":"Schau genau an die Kontaktstelle. Unterscheide den Zwischenraum, den Überzug der Knochenenden und das Gewebe im Knocheninneren.","items":[{"label":"A","anchor":"Schmaler Raum zwischen den beiden blauen Überzügen.","tip":"Darin befindet sich eine kleine Menge Gelenkflüssigkeit.","answer":"Gelenkspalt","feedback":"Der Gelenkspalt liegt zwischen den Gelenkflächen und enthält Gelenkflüssigkeit (Synovia).","mark":[254,140,211,91]},{"label":"B","anchor":"Blau dargestellter Überzug auf der Oberfläche des unteren Knochenendes.","tip":"Seine glatte Oberfläche erleichtert das Gleiten.","answer":"Gelenkknorpel","feedback":"Der Gelenkknorpel überzieht die Gelenkflächen. Er verteilt Druck und ermöglicht gemeinsam mit der Gelenkflüssigkeit eine reibungsarme Bewegung.","mark":[323,171,391,200]},{"label":"C","anchor":"Bälkchengerüst im Inneren des unteren Knochenendes.","tip":"Dieselbe Struktur kannst du auch in der Station Knochengewebe wiedererkennen.","answer":"Spongiosa","feedback":"Die Spongiosa ist Teil des Knochens. Sie liegt unterhalb der Gelenkfläche und trägt zur Belastbarkeit des Knochenendes bei.","mark":[259,185,222,237]}],"bytes":98252,"sha256":"f65296d8f7b16552325a677b065095b27aab769d9bad23e6242b12ecee11fa83"},{"name":"Skelettmuskel","page":105,"fig":63,"book":"Aufbau des Skelettmuskels","image":6,"w":620,"h":444,"extra":"Muskelfibrille","intro":"Verfolge die Vergrösserungen vom ganzen Muskel bis zur einzelnen Muskelzelle. Vergleiche Grösse, Lage und Aufgabe.","items":[{"label":"A","anchor":"Heller, schmaler Abschnitt am Ende des gesamten Muskels in der obersten Ansicht.","tip":"Er überträgt die Zugkraft des Muskels auf einen Knochen.","answer":"Sehne","feedback":"Die Sehne besteht aus zugfestem Bindegewebe. Über sie gelangt der Muskelzug auf den Knochen.","mark":[469,39,536,51]},{"label":"B","anchor":"Aus dem ganzen Muskel hervorgezogenes Paket in der zweiten Bildstufe.","tip":"Seine Schnittfläche lässt viele einzelne Muskelfasern erkennen.","answer":"Faserbündel","feedback":"Ein Faserbündel fasst mehrere Muskelfasern zusammen. Viele solche Bündel bauen den Skelettmuskel auf.","mark":[258,156,197,210]},{"label":"C","anchor":"Einzelne grosse, quergestreifte Zelle in der dritten Bildstufe.","tip":"Sie enthält wiederum viele kleinere Muskelfibrillen.","answer":"Muskelfaser","feedback":"Eine Muskelfaser ist eine einzelne lange Muskelzelle. Die Muskelfibrillen in ihrem Inneren ermöglichen die Verkürzung des Muskels.","mark":[373,307,373,351]}],"bytes":180272,"sha256":"511f9d88e22b2c9d43dd648a5c7e3073581d6518e6581335d85e7158d4a225af"}]</script>
+<script id="pictures" type="application/json">{}</script>
+<script>
+'use strict';
+const stations=JSON.parse(document.querySelector('#material').textContent);
+const pictures=JSON.parse(document.querySelector('#pictures').textContent);
+const letters=['A','B','C'], colors=['#d7e8c6','#f4ddb3','#c9dedc'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state=stations.map(()=>({selected:['','',''],checked:false,mastered:[false,false,false]}));
+let current=0;
+function markers(s){
+ return s.items.map((a,i)=>{
+  const [tx,ty,lx,ly]=a.mark;
+  return '<g aria-hidden="true"><line x1="'+lx+'" y1="'+ly+'" x2="'+tx+'" y2="'+ty+'" stroke="white" stroke-width="4"/><line x1="'+lx+'" y1="'+ly+'" x2="'+tx+'" y2="'+ty+'" stroke="#254538" stroke-width="1.8"/><circle cx="'+tx+'" cy="'+ty+'" r="2.5" fill="#254538" stroke="white" stroke-width="0.6"/><circle cx="'+lx+'" cy="'+ly+'" r="12" fill="'+colors[i]+'" stroke="#254538" stroke-width="1.25"/><text x="'+lx+'" y="'+(ly+4.7)+'" text-anchor="middle" fill="#172e27" font-family="system-ui,sans-serif" font-size="14" font-weight="700">'+letters[i]+'</text></g>'
+ }).join('')
+}
+function drawStation(moveFocus=false){
+ const s=stations[current],r=state[current],url=pictures[s.image];
+ const opts=[...s.items.map(a=>a.answer),s.extra].sort((a,b)=>a.localeCompare(b,'de'));
+ $('tabs').innerHTML=stations.map((t,i)=>'<button type="button" data-index="'+i+'" aria-pressed="'+(i===current)+'">'+esc(t.name)+'</button>').join('');
+ const artwork=url?'<figure class="figHolder"><svg class="art" role="img" aria-label="'+esc(s.book)+', mit den Buchstaben A, B und C markiert" viewBox="0 0 '+s.w+' '+s.h+'"><image href="'+url+'" width="'+s.w+'" height="'+s.h+'"></image>'+markers(s)+'</svg><figcaption class="caption">Originalabbildung aus deinem Arbeitsheft. Die Buchstaben gehören zu den drei Beschriftungsfeldern.</figcaption></figure>':'';
+ const src='<div class="src"><a class="ref" href="https://app.edubase.ch/#doc/63448/'+s.page+'" target="_blank" rel="noopener noreferrer">Original in Edubase öffnen ↗</a><small>Careum · FaGe, Band 2, B (Teil 1), Auflage 23 · Seite '+s.page+' · Abb. '+s.fig+'</small>'+(!url?'<p>Öffne die Abbildung im Buch oder in Edubase. Die drei Lagehinweise unten führen dich zu den gesuchten Stellen.</p>':'')+'</div>';
+ const prompts=s.items.map((a,i)=>{
+  const ok=r.selected[i]===a.answer;
+  const result=r.checked?'<p class="why"><strong>'+(ok?'Richtig.':'Passend ist '+esc(a.answer)+'.')+'</strong> '+esc(a.feedback)+'</p>':'';
+  return '<div class="prompt p'+i+(r.checked?(ok?' ok':' miss'):'')+'"><label for="s'+i+'"><span class="letter">'+letters[i]+'</span>'+esc(a.anchor)+'</label><select id="s'+i+'" data-place="'+i+'"><option value="">Begriff wählen</option>'+opts.map(t=>'<option'+(r.selected[i]===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select><details><summary>Hinweis</summary><p>'+esc(a.tip)+'</p></details>'+result+'</div>'
+ }).join('');
+ $('station').innerHTML='<h2 id="title" tabindex="-1">'+esc(s.name)+'</h2><p>'+esc(s.intro)+'</p>'+src+'<div class="layout'+(url?'':' book')+'">'+artwork+'<div class="prompts">'+prompts+'</div></div><div class="tools"><button class="btn primary" id="check" type="button" '+(r.selected.every(Boolean)?'':'disabled')+'>Beschriftung prüfen</button><button class="btn" id="reset" type="button">Neu versuchen</button></div><p id="summary" role="status" tabindex="-1">'+(r.checked?countResult(s,r):'')+'</p>';
+ const mastered=state.flatMap(v=>v.mastered).filter(Boolean).length;
+ $('total').textContent=mastered+' von 12 Beschriftungen in dieser Sitzung schon einmal richtig gelöst.';
+ if(moveFocus)$('title').focus({preventScroll:true});
+}
+function countResult(s,r){return r.selected.filter((v,i)=>v===s.items[i].answer).length+' von 3 richtig. Die Erklärungen stehen bei den einzelnen Feldern.'}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-index]');if(b){current=Number(b.dataset.index);drawStation(true)}});
+$('station').addEventListener('change',e=>{const sel=e.target.closest('select');if(!sel)return;const i=Number(sel.dataset.place),r=state[current];r.selected[i]=sel.value;if(r.checked){r.checked=false;drawStation();$('s'+i).focus()}else $('check').disabled=!r.selected.every(Boolean)});
+$('station').addEventListener('click',e=>{
+ const id=e.target.id,r=state[current];
+ if(id==='check'&&r.selected.every(Boolean)){r.checked=true;r.selected.forEach((v,i)=>{if(v===stations[current].items[i].answer)r.mastered[i]=true});drawStation();$('summary').focus({preventScroll:true})}
+ if(id==='reset'){r.checked=false;r.selected=['','',''];drawStation();$('s0').focus({preventScroll:true})}
+});
+/* Extract only the four verified illustrations from the learner's own workbook. */
+function findPictures(buf){
+ const v=new DataView(buf),u=new Uint8Array(buf),get16=p=>v.getUint16(p,true),get32=p=>v.getUint32(p,true);
+ let e=-1;for(let p=u.length-22;p>=Math.max(0,u.length-65557);p--){if(get32(p)===0x06054b50 && p+22+get16(p+20)===u.length){e=p;break}}
+ if(e<0||get16(e+4)!==0||get16(e+6)!==0)throw Error();
+ const entries=get16(e+10);if(entries>1800)throw Error();let pos=get32(e+16);const files=new Map();
+ for(let i=0;i<entries;i++){
+  if(pos+46>u.length||get32(pos)!==0x02014b50)throw Error();
+  const n=get16(pos+28),x=get16(pos+30),c=get16(pos+32),end=pos+46+n+x+c;
+  if(end>u.length)throw Error();
+  const name=new TextDecoder().decode(u.subarray(pos+46,pos+46+n));
+  if(/^word\/media\/image\d+\.png$/.test(name)){
+   const offset=get32(pos+42);
+   if(offset+30>u.length||get32(offset)!==0x04034b50)throw Error();
+   const start=offset+30+get16(offset+26)+get16(offset+28),len=get32(pos+20);
+   if(start+len>u.length)throw Error();
+   files.set(name,{bytes:u.subarray(start,start+len),length:get32(pos+24),method:get16(pos+10)});
+  }
+  pos=end;
+ }
+ return files;
+}
+async function unpack(entry,station){
+ if(!entry||entry.length!==station.bytes||entry.bytes.length>station.bytes+1000)throw Error();
+ let bytes=entry.bytes;
+ if(entry.method===8){
+  const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+  const out=new Uint8Array(station.bytes);let used=0;
+  try{for(;;){const chunk=await reader.read();if(chunk.done)break;if(used+chunk.value.length>out.length){await reader.cancel();throw Error()}out.set(chunk.value,used);used+=chunk.value.length}}finally{reader.releaseLock()}
+  if(used!==out.length)throw Error();bytes=out;
+ }else if(entry.method!==0||bytes.byteLength!==station.bytes)throw Error();
+ const hash=await crypto.subtle.digest('SHA-256',bytes);
+ if(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==station.sha256)throw Error();
+ return new Blob([bytes],{type:'image/png'});
+}
+$('pick')?.addEventListener('change',async e=>{
+ const picker=e.target,file=picker.files[0];if(!file)return;picker.disabled=true;
+ const msg=$('fileFeedback');msg.textContent='Arbeitsheft wird auf deinem Gerät geprüft …';
+ try{
+  if(file.size>24*1024*1024||file.size<22)throw Error();
+  const files=findPictures(await file.arrayBuffer()),found=[];
+  for(const s of stations){
+   const entry=files.get('word/media/image'+s.image+'.png');found.push(await unpack(entry,s));
+  }
+  for(const [i,s] of stations.entries()){const old=pictures[s.image];if(old?.startsWith('blob:'))URL.revokeObjectURL(old);pictures[s.image]=URL.createObjectURL(found[i])}
+  msg.textContent='Alle vier Originalbilder sind geöffnet. Wähle eine Bildstation.';drawStation()
+ }catch{msg.textContent='Diese Datei konnte hier nicht als passendes Arbeitsheft geöffnet werden. Nutze den Link «Original in Edubase öffnen» oder das gedruckte Buch.'}
+ finally{picker.value='';picker.disabled=false}
+});
+drawStation();
+</script></body></html>

@@ -117,7 +117,7 @@ function areaPage(id){
  const a=areaBy(id);if(!a)return home();
  const mixed=id==='B2'?'<article class="tool-card"><h2>Mobilität gemischt</h2><p>Übe mit sieben Aufgaben zum Bewegungsapparat und sieben zur Mobilität im Alltag.</p>'+button('14 gemischte Aufgaben üben','bereich','play','',id)+'</article>':'';
  const blocks=a.topics.map(x=>{const t=topicBy.get(x);return '<article class="tool-card">'+stamp(t)+'<h2>'+esc(t.name)+'</h2><p>'+esc(t.learn)+'</p><div class="actions">'+button(itemsOf(x).length+' Aufgaben üben','topic','play','',x)+button('Wissenskarte','area-knowledge','book','secondary',x)+'</div></article>'}).join('');
- const atlas=id==='B2'?'<article class="tool-card"><h2>Anatomietrainer</h2><p>Beschrifte zwölf Strukturen an vier Lehrmittelbildern und orientiere dich am Gesamtskelett.</p><a class="btn secondary" href="atlas.html">Anatomietrainer öffnen '+ico('upRight')+'</a></article>':'';
+ const atlas=id==='B2'?'<article class="tool-card"><h2>Anatomietrainer</h2><p>Beschrifte alle 60 nummerierten Stellen an fünf Lehrmittelbildern, vom Knochengewebe bis zum ganzen Skelett.</p><a class="btn secondary" href="atlas.html">Anatomietrainer öffnen '+ico('upRight')+'</a></article>':'';
  openView('area','<div class="narrow">'+back()+'<header class="page-header"><div class="eyebrow">Handlungskompetenz '+a.id+'</div><h1 class="page-title">'+esc(a.name)+'</h1><p>'+esc(a.intro)+'</p></header><section class="area-blocks">'+mixed+blocks+atlas+'</section></div>');
 }
 function casePage(){
